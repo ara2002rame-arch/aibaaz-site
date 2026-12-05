@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aibaaz.ir/sitemap-index.xml

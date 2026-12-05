@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import FilterGrid from './FilterGrid';
+const { lang } = Astro.props as { lang: 'fa' | 'en' };
+const fa = lang === 'fa';
+const base = fa ? '' : '/en';
+const articles = (await getCollection('articles')).filter((a) => a.data.lang === lang);
+const chips = fa
+  ? [{ key: 'all', label: 'همه' }, { key: 'tool', label: 'ابزار' }, { key: 'agent', label: 'ایجنت' }, { key: 'business', label: 'کسب‌وکار' }]
+  : [{ key: 'all', label: 'All' }, { key: 'tool', label: 'Tools' }, { key: 'agent', label: 'Agents' }, { key: 'business', label: 'Business' }];
+const items = articles.map((a) => ({
+  id: a.id, cats: [a.data.category], title: a.data.title, text: a.data.summary, speak: true,
+  links: [{ label: fa ? 'تماشای پست' : 'Watch the post', url: a.data.postUrl }, { label: fa ? 'راهنمای کامل در تلگرام' : 'Full guide on Telegram', url: a.data.telegramUrl }],
+}));
+---
+<Base title={fa ? 'مقاله‌ها و راهنماها — AIbaaz' : 'Articles & guides — AIbaaz'} description={fa ? 'راهنماهای AIbaaz با خلاصه و خواندن صوتی.' : 'AIbaaz guides with summaries and read-aloud.'} lang={lang} path={base + '/articles/'}>
+  <nav class="crumbs wrap" aria-label="breadcrumb"><a href={base + '/'}>{fa ? 'خانه' : 'Home'}</a> <span aria-hidden="true">›</span> <span aria-current="page">{fa ? 'مقاله‌ها' : 'Articles'}</span></nav>
+  <section class="page-hero"><div class="wrap"><h1>{fa ? 'مقاله‌ها و راهنماها' : 'Articles & guides'}</h1><p class="lead">{fa ? 'خلاصه راهنماهای AIbaaz؛ متن کامل هر راهنما در تلگرام است.' : 'AIbaaz guide summaries; the full text of each guide is on Telegram.'}</p></div></section>
+  <section><div class="wrap">
+    <FilterGrid client:load lang={lang} chips={chips} items={items} filterLabel={fa ? 'فیلتر' : 'Filter'} />
+  </div></section>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Lab from './Lab';
+import ByokAssistant from './ByokAssistant';
+import { getCollection } from 'astro:content';
+const { lang } = Astro.props as { lang: 'fa' | 'en' };
+const fa = lang === 'fa';
+const base = fa ? '' : '/en';
+const [tools, news, articles] = await Promise.all([getCollection('tools'), getCollection('news'), getCollection('articles')]);
+const context = [
+  ...tools.filter((t) => t.data.lang === lang).map((t) => `TOOL ${t.data.name}: ${t.data.description} (${t.data.priceLabel}; ${t.data.label}) ${t.data.officialUrl}`),
+  ...news.filter((n) => n.data.lang === lang).map((n) => `NEWS ${n.data.date.toISOString().slice(0, 10)} ${n.data.title}: ${n.data.whatItMeans} Source: ${n.data.sourceUrl}`),
+  ...articles.filter((a) => a.data.lang === lang).map((a) => `GUIDE ${a.data.title}: ${a.data.summary}`),
+].join('\n');
+---
+<Base title={fa ? 'آزمایشگاه — AIbaaz' : 'Lab — AIbaaz'} description={fa ? 'دموهای هوش مصنوعی در مرورگر: دستیار با کلید خودت، ماشین‌حساب Flow، ابزار‌یاب و پرامپت‌ساز.' : 'In-browser AI demos: bring-your-own-key assistant, Flow calculator, tool finder and prompt builder.'} lang={lang} path={base + '/lab/'}>
+  <nav class="crumbs wrap" aria-label="breadcrumb"><a href={base + '/'}>{fa ? 'خانه' : 'Home'}</a> <span aria-hidden="true">›</span> <span aria-current="page">{fa ? 'آزمایشگاه' : 'Lab'}</span></nav>
+  <section class="page-hero"><div class="wrap"><h1>{fa ? 'آزمایشگاه' : 'Lab'}</h1><p class="lead">{fa ? 'دموهای کوچک همین‌جا در مرورگر تو اجرا می‌شوند؛ دستیار هوشمند با کلید خودت کار می‌کند و کلیدت از دستگاهت بیرون نمی‌رود.' : 'Small demos that run right here in your browser; the smart assistant works with your own key, which never leaves your device.'}</p></div></section>
+  <section><div class="wrap"><div class="grid"><ByokAssistant client:load lang={lang} context={context} /></div></div></section>
+  <section><div class="wrap"><Lab client:load lang={lang} /></div></section>
+</Base>

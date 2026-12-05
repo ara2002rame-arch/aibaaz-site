@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import FilterGrid from './FilterGrid';
+const { lang } = Astro.props as { lang: 'fa' | 'en' };
+const fa = lang === 'fa';
+const base = fa ? '' : '/en';
+const tools = (await getCollection('tools')).filter((t) => t.data.lang === lang).sort((a, b) => a.data.order - b.data.order);
+const labelText = (l: string) => fa ? (l === 'official' ? 'منبع رسمی' : l === 'tested' ? 'تست واقعی ما' : 'پوشش AIbaaz') : (l === 'official' ? 'Official source' : l === 'tested' ? 'Our real test' : 'AIbaaz coverage');
+const chips = fa
+  ? [{ key: 'all', label: 'همه' }, { key: 'video', label: 'ویدیو' }, { key: 'agent', label: 'ایجنت' }, { key: 'code', label: 'کدنویسی' }, { key: 'model', label: 'متن و مدل' }, { key: 'voice', label: 'صدا و ترجمه' }, { key: 'business', label: 'کسب‌وکار' }]
+  : [{ key: 'all', label: 'All' }, { key: 'video', label: 'Video' }, { key: 'agent', label: 'Agents' }, { key: 'code', label: 'Coding' }, { key: 'model', label: 'Text & models' }, { key: 'voice', label: 'Voice & translation' }, { key: 'business', label: 'Business' }];
+const items = tools.map((t) => ({
+  id: t.id, cats: t.data.categories, visual: t.data.visual, tag: t.data.categoryLabel, badge: t.data.priceLabel,
+  title: t.data.name, latinTitle: true, text: t.data.description, labelLine: (fa ? 'برچسب: ' : 'Label: ') + labelText(t.data.label),
+  links: [{ label: fa ? 'سایت رسمی' : 'Official site', url: t.data.officialUrl, external: true }, ...(t.data.postUrl ? [{ label: fa ? 'پست AIbaaz' : 'AIbaaz post', url: t.data.postUrl }] : [])],
+}));
+---
+<Base title={fa ? 'ابزارها — AIbaaz' : 'Tools — AIbaaz'} description={fa ? 'کاتالوگ ابزارهای هوش مصنوعی با سقف رایگان و برچسب صادقانه.' : 'AI tools catalog with free limits and honest labels.'} lang={lang} path={base + '/tools/'}>
+  <nav class="crumbs wrap" aria-label="breadcrumb"><a href={base + '/'}>{fa ? 'خانه' : 'Home'}</a> <span aria-hidden="true">›</span> <span aria-current="page">{fa ? 'ابزارها' : 'Tools'}</span></nav>
+  <section class="page-hero"><div class="wrap"><h1>{fa ? 'ابزارها' : 'Tools'}</h1><p class="lead">{fa ? 'کاتالوگ ابزارها با سقف رایگان، برچسب صادقانه و لینک رسمی.' : 'A tools catalog with free limits, honest labels and official links.'}</p></div></section>
+  <section><div class="wrap">
+    <FilterGrid client:load lang={lang} chips={chips} items={items} filterLabel={fa ? 'فیلتر دسته' : 'Category filter'} />
+  </div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><h2>{fa ? 'مقایسه سریع' : 'Quick comparison'}</h2><p>{fa ? 'فقط چیزهایی که بررسی کرده‌ایم؛ عدد ساختگی نداریم.' : 'Only what we have checked; no invented numbers.'}</p></div>
+    <div class="table-wrap"><table class="cmp"><thead><tr><th>{fa ? 'ابزار' : 'Tool'}</th><th>{fa ? 'تیِر رایگان' : 'Free tier'}</th><th>{fa ? 'برچسب' : 'Label'}</th><th>{fa ? 'لینک' : 'Link'}</th></tr></thead>
+      <tbody>{tools.map((t) => <tr><td class="latin">{t.data.name}</td><td>{t.data.priceLabel}</td><td>{labelText(t.data.label)}</td><td><a href={t.data.officialUrl} target="_blank" rel="noopener">{fa ? 'سایت رسمی' : 'Official site'}</a></td></tr>)}</tbody>
+    </table></div>
+    <div class="btns" style="margin-top:22px"><a class="btn primary" href={base + '/lab/'}>{fa ? 'ابزار‌یاب در آزمایشگاه' : 'Tool finder in the Lab'}</a></div>
+  </div></section>
+</Base>

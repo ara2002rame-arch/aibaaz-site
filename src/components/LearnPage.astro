@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const { lang } = Astro.props as { lang: 'fa' | 'en' };
+const fa = lang === 'fa';
+const base = fa ? '' : '/en';
+const learn = (await getCollection('learn')).filter((l) => l.data.lang === lang).sort((a, b) => a.data.order - b.data.order);
+const fmt = (d: Date) => d.toLocaleDateString(fa ? 'fa-IR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+const episodes = [
+  { date: '2026-11-26', tFa: 'نقشه ایجنت‌ها', tEn: 'The agents map', dFa: 'ایجنت از کجا می‌آید؟ نقشه تصمیم برای شروع کار با ایجنت.', dEn: 'Where does an agent come from? The decision map for starting.', ig: 'https://www.instagram.com/reel/DgNEN0HMXdP/', yt: 'https://youtube.com/shorts/pZb85SjqJp4' },
+  { date: '2026-11-27', tFa: 'ایجنت‌ها: فروش و پشتیبانی', tEn: 'Agents: sales & support', dFa: 'ایجنت فروش و پشتیبانی برای مغازه و کسب‌وکار کوچک.', dEn: 'Sales and support agents for shops and small businesses.', ig: 'https://www.instagram.com/reel/DgPKiYFMNHx/', yt: 'https://youtube.com/shorts/rIFRld6liG0' },
+  { date: '2026-11-29', tFa: 'ایجنت‌ها: عملیات', tEn: 'Agents: operations', dFa: 'کار تکراری روزانه را به سیستم بسپار؛ قسمت عملیات سری ایجنت‌ها.', dEn: 'Hand repetitive daily work to a system; the operations episode.', ig: 'https://www.instagram.com/reel/DgVBcM1sKU7/', yt: 'https://youtube.com/shorts/SRXkZOGhPCI' },
+  { date: '2026-12-04', tFa: 'کلید API ایجنتت را قفل کن', tEn: 'Lock your agent API key', dFa: 'کلید API یعنی رمز دسترسی ایجنت به سرویس‌ها؛ قفل‌های مهم برای صاحب ایجنت.', dEn: 'An API key is your agent access password; the locks that matter.', ig: 'https://www.instagram.com/reel/Dghl2RyulRe/', yt: 'https://youtube.com/shorts/ldbqgo0qQHw' },
+];
+---
+<Base title={fa ? 'آموزش — AIbaaz' : 'Learn — AIbaaz'} description={fa ? 'مسیرهای یادگیری قدم‌به‌قدم هوش مصنوعی.' : 'Step-by-step AI learning paths.'} lang={lang} path={base + '/learn/'}>
+  <nav class="crumbs wrap" aria-label="breadcrumb"><a href={base + '/'}>{fa ? 'خانه' : 'Home'}</a> <span aria-hidden="true">›</span> <span aria-current="page">{fa ? 'آموزش' : 'Learn'}</span></nav>
+  <section class="page-hero"><div class="wrap"><h1>{fa ? 'آموزش' : 'Learn'}</h1><p class="lead">{fa ? 'مسیرهای یادگیری قدم‌به‌قدم با پست‌ها و راهنماهای واقعی AIbaaz.' : 'Step-by-step learning paths with real AIbaaz posts and guides.'}</p></div></section>
+  <section><div class="wrap"><div class="grid">{learn.map((l) => (
+    <article class="card"><h3>{l.data.title}</h3><p class="path-meta"><span class="badge">{l.data.level}</span> <span>{l.data.steps.length.toLocaleString(fa ? 'fa-IR' : 'en-US')} {fa ? 'قدم' : 'steps'}</span></p>
+      <p>{l.data.outcome}</p>
+      <ol class="steps-ol">{l.data.steps.map((s) => <li><a href={s.url}>{s.label}</a></li>)}</ol>
+    </article>))}
+  </div></div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><h2>{fa ? 'همه قسمت‌های سری ایجنت‌ها' : 'All agents-series episodes'}</h2></div>
+    <div class="grid">{episodes.map((e) => (
+      <article class="card"><span class="tag">{fmt(new Date(e.date))}</span><h3>{fa ? e.tFa : e.tEn}</h3><p>{fa ? e.dFa : e.dEn}</p>
+        <p class="post-links"><a href={e.ig}>{fa ? 'اینستاگرام' : 'Instagram'}</a> · <a href={e.yt}>{fa ? 'یوتیوب' : 'YouTube'}</a> · <a href="https://t.me/AIbaaz">{fa ? 'تلگرام' : 'Telegram'}</a></p></article>
+    ))}</div>
+  </div></section>
+</Base>

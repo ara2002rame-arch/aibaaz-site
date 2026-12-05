@@ -1,0 +1,17 @@
+{
+ "name": "AIbaaz",
+ "short_name": "AIbaaz",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#050607",
+ "theme_color": "#050607",
+ "lang": "fa",
+ "dir": "rtl",
+ "icons": [
+  {
+   "src": "/assets/muse.jpg",
+   "sizes": "1320x1320",
+   "type": "image/jpeg"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HeroSlider from './HeroSlider';
+import Particles from './Particles';
+
+const { lang } = Astro.props as { lang: 'fa' | 'en' };
+const fa = lang === 'fa';
+const base = fa ? '' : '/en';
+const news = (await getCollection('news')).filter((n) => n.data.lang === lang).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const tools = (await getCollection('tools')).filter((t) => t.data.lang === lang).sort((a, b) => a.data.order - b.data.order);
+const learn = (await getCollection('learn')).filter((l) => l.data.lang === lang).sort((a, b) => a.data.order - b.data.order);
+const fmt = (d: Date) => d.toLocaleDateString(fa ? 'fa-IR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+const slides = tools.slice(0, 7).map((t) => ({ name: t.data.name, title: t.data.description.split('؛')[0].split(';')[0], url: t.data.postUrl ?? t.data.officialUrl, icon: t.data.visual }));
+const posts = [
+  { date: '2026-12-05', titleFa: 'ChatGPT Dots', titleEn: 'ChatGPT Dots', descFa: 'قابلیت تازه ChatGPT برای حساب‌های پولی؛ نقشه تصمیم و محدودیت‌ها.', descEn: 'The new paid-account capability; decision map and limits.', ig: 'https://www.instagram.com/reel/Dgk2e3oOJjW/', yt: 'https://youtube.com/shorts/q5iWkxFNy_c' },
+  { date: '2026-12-04', titleFa: 'کلید API ایجنتت را قفل کن', titleEn: 'Lock your agent API key', descFa: 'کلید API یعنی رمز دسترسی ایجنت به سرویس‌ها؛ قفل‌های مهم برای صاحب ایجنت.', descEn: 'An API key is your agent access password; the locks that matter.', ig: 'https://www.instagram.com/reel/Dghl2RyulRe/', yt: 'https://youtube.com/shorts/ldbqgo0qQHw' },
+  { date: '2026-12-03', titleFa: 'فلو رایگان شد', titleEn: 'Flow went free', descFa: '۵۰ کردیت در روز برای Flow؛ سقف واقعی و راه درست استفاده.', descEn: '50 credits a day for Flow; real limits and the right way to use them.', ig: 'https://www.instagram.com/reel/DgfIJY1u_QM/', yt: 'https://youtube.com/shorts/7XMyfjfwQjI' },
+  { date: '2026-12-02', titleFa: 'Manus AI', titleEn: 'Manus AI', descFa: 'نقشه تصمیم رسمی برای ایجنت آماده؛ چه کاری می‌کند و کجا مراقب باشیم.', descEn: 'The official decision map for a ready-made agent; what it does and where to be careful.', ig: 'https://www.instagram.com/reel/DgcltL3TgRC/', yt: 'https://youtube.com/shorts/Y8PWtFLJHHg' },
+  { date: '2026-12-01', titleFa: 'مسیر تازه Gemini', titleEn: 'A new Gemini route', descFa: 'راه درست استفاده از Gemini وقتی مسیر معمول جواب نمی‌دهد.', descEn: 'The right way to use Gemini when the usual route fails.', ig: 'https://www.instagram.com/reel/DgZ-skRMO4-/', yt: 'https://youtube.com/shorts/Z2F-Ppa9ZXo' },
+  { date: '2026-11-30', titleFa: 'NVIDIA Build', titleEn: 'NVIDIA Build', descFa: 'مدل‌های قدرتمند با سقف رایگان مشخص و شفاف.', descEn: 'Powerful models with a clear, transparent free limit.', ig: 'https://www.instagram.com/reel/DgXcfQOsIrG/', yt: 'https://youtube.com/shorts/HCISRZVtKbA' },
+];
+const L = fa ? {
+  title: 'AIbaaz — هوش مصنوعی را از اینجا شروع کن', desc: 'دریای هوش مصنوعی: آموزش، ابزار، خبر و راهنما در یک‌جا.',
+  h1: 'هوش مصنوعی را از اینجا شروع کن', lead: 'آموزش، ابزار، خبر و راهنما؛ همه در یک‌جا.', search: '⌕ دنبال چه ابزاری هستی؟',
+  start: 'شروع یادگیری', seeTools: 'دیدن ابزارها', tg: 'تلگرام', ig: 'اینستاگرام', yt: 'یوتیوب',
+  trust: ['منبع رسمی', 'تست واقعی', 'سقف صادقانه'], today: 'امروز در هوش مصنوعی', todaySub: 'خبرهای بررسی‌شده با منبع رسمی.',
+  whatMeans: 'برای تو یعنی چه: ', fresh: 'تازه', source: 'منبع: ', related: 'پست مرتبط', allNews: 'همه خبرها',
+  paths: 'مسیرهای یادگیری', pathsSub: 'قدم‌به‌قدم، با پست‌ها و راهنماهای واقعی.', steps: 'قدم', seePath: 'دیدن مسیر',
+  featured: 'ابزارهای برجسته', featuredSub: 'هر ابزار با سقف رایگان و برچسب صادقانه.', catalog: 'کاتالوگ کامل ابزارها',
+  officialSite: 'سایت رسمی', aibaazPost: 'پست AIbaaz', label: 'برچسب: ',
+  latest: 'آخرین پست‌ها', agentsTitle: 'ایجنت‌ها و کسب‌وکار', agentsSub: 'از نقشه تصمیم تا ابزار مناسب و قدم بعدی.',
+  labTitle: 'آزمایشگاه', labSub: 'دموهای کوچک همین‌جا در مرورگر تو اجرا می‌شوند.', tryIt: 'امتحان کن',
+} : {
+  title: 'AIbaaz — Start AI here', desc: 'The sea of AI: learning, tools, news and guides in one place.',
+  h1: 'Start AI here', lead: 'Learning, tools, news and guides — all in one place.', search: '⌕ Which tool are you looking for?',
+  start: 'Start learning', seeTools: 'See the tools', tg: 'Telegram', ig: 'Instagram', yt: 'YouTube',
+  trust: ['Official sources', 'Real tests', 'Honest limits'], today: 'Today in AI', todaySub: 'Checked news with official sources.',
+  whatMeans: 'What it means for you: ', fresh: 'Fresh', source: 'Source: ', related: 'Related post', allNews: 'All news',
+  paths: 'Learning paths', pathsSub: 'Step by step, with real posts and guides.', steps: 'steps', seePath: 'See the path',
+  featured: 'Featured tools', featuredSub: 'Every tool with its free limit and an honest label.', catalog: 'Full tools catalog',
+  officialSite: 'Official site', aibaazPost: 'AIbaaz post', label: 'Label: ',
+  latest: 'Latest posts', agentsTitle: 'Agents & business', agentsSub: 'From decision map to the right tool and next step.',
+  labTitle: 'Lab', labSub: 'Small demos that run right here in your browser.', tryIt: 'Try it',
+};
+const labelText = (l: string) => fa ? (l === 'official' ? 'منبع رسمی' : l === 'tested' ? 'تست واقعی ما' : 'پوشش AIbaaz') : (l === 'official' ? 'Official source' : l === 'tested' ? 'Our real test' : 'AIbaaz coverage');
+---
+<Base title={L.title} description={L.desc} lang={lang} path={base + '/'}>
+  <section class="hero">
+    <Particles client:visible />
+    <div class="wrap inner">
+      <div class="duo-hero">
+        <img class="arash" src="/assets/arash.jpg" alt={fa ? 'آرش، میزبان AIbaaz' : 'Arash, AIbaaz host'} />
+        <div class="medallion"><img src="/assets/muse.jpg" alt={fa ? 'میوز، هم‌میزبان AIbaaz' : 'Muse, AIbaaz co-host'} /></div>
+      </div>
+      <span class="kicker"><span class="latin">AIbaaz</span></span>
+      <h1>{L.h1}</h1>
+      <p class="lead">{L.lead}</p>
+      <div class="hero-search"><button type="button" class="search-btn hero-search-btn" data-open-search aria-label={fa ? 'جستجو' : 'Search'}>{L.search}</button></div>
+      <div class="btns"><a class="btn primary" href={base + '/learn/'}>{L.start}</a><a class="btn" href={base + '/tools/'}>{L.seeTools}</a></div>
+      <p class="hero-social"><a href="https://t.me/AIbaaz">{L.tg}</a> · <a href="https://www.instagram.com/aibaaz.insta/">{L.ig}</a> · <a href="https://www.youtube.com/channel/UCEoGLn0vaZk4--D8zxF7voQ">{L.yt}</a></p>
+    </div>
+  </section>
+  <section class="trust-strip"><div class="wrap trust-grid">{L.trust.map((t) => <div class="trust-item"><strong>{t}</strong></div>)}</div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><h2>{L.today}</h2><p>{L.todaySub}</p></div>
+    <div class="grid">{news.slice(0, 4).map((n) => (
+      <article class="card"><span class="tag">{fmt(n.data.date)}</span>{n.data.fresh && <span class="badge fresh">{L.fresh}</span>}
+        <h3>{n.data.title}</h3><p><strong>{L.whatMeans}</strong>{n.data.whatItMeans}</p>
+        <p class="post-links"><a href={n.data.sourceUrl} target="_blank" rel="noopener">{L.source}{n.data.sourceLabel}</a>{n.data.postUrl && <> · <a href={n.data.postUrl}>{L.related}</a></>}</p>
+      </article>))}
+    </div>
+    <div class="btns" style="margin-top:22px"><a class="btn primary" href={base + '/news/'}>{L.allNews}</a></div>
+  </div></section>
+  <HeroSlider client:visible lang={lang} slides={slides} />
+  <section><div class="wrap">
+    <div class="sec-head"><h2>{L.paths}</h2><p>{L.pathsSub}</p></div>
+    <div class="grid">{learn.map((l) => (
+      <article class="card"><h3>{l.data.title}</h3><p class="path-meta"><span class="badge">{l.data.level}</span> <span>{l.data.steps.length.toLocaleString(fa ? 'fa-IR' : 'en-US')} {L.steps}</span></p><p>{l.data.outcome}</p><p class="post-links"><a href={base + '/learn/'}>{L.seePath}</a></p></article>
+    ))}</div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><h2>{L.featured}</h2><p>{L.featuredSub}</p></div>
+    <div class="grid">{tools.slice(0, 6).map((t) => (
+      <article class="card"><div class="visual latin" aria-hidden="true">{t.data.visual}</div><span class="tag">{t.data.categoryLabel}</span><span class="badge price">{t.data.priceLabel}</span>
+        <h3 class="latin">{t.data.name}</h3><p>{t.data.description}</p><p class="label-line">{L.label}{labelText(t.data.label)}</p>
+        <p class="post-links"><a href={t.data.officialUrl} target="_blank" rel="noopener">{L.officialSite}</a>{t.data.postUrl && <> · <a href={t.data.postUrl}>{L.aibaazPost}</a></>}</p>
+      </article>))}
+    </div>
+    <div class="btns" style="margin-top:22px"><a class="btn primary" href={base + '/tools/'}>{L.catalog}</a></div>
+  </div></section>
+  <section id="posts"><div class="wrap">
+    <div class="sec-head"><h2>{L.latest}</h2></div>
+    <div class="grid">{posts.map((p) => (
+      <article class="card"><span class="tag">{fmt(new Date(p.date))}</span><h3>{fa ? p.titleFa : p.titleEn}</h3><p>{fa ? p.descFa : p.descEn}</p>
+        <p class="post-links"><a href={p.ig}>{L.ig}</a> · <a href={p.yt}>{L.yt}</a> · <a href="https://t.me/AIbaaz">{L.tg}</a></p></article>
+    ))}</div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><h2>{L.agentsTitle}</h2><p>{L.agentsSub}</p></div>
+    <div class="steps">
+      <article class="step"><span class="step-n">{fa ? '۱' : '1'}</span><h3>{fa ? 'نقشه تصمیم' : 'Decision map'}</h3><p>{fa ? 'ایجنت از کجا می‌آید و برای کار تو کدام مسیر درست است؟' : 'Where does an agent come from, and which route fits your work?'}</p><a href={base + '/agents/'}>{fa ? 'دیدن نقشه ایجنت‌ها' : 'See the agents map'}</a></article>
+      <article class="step"><span class="step-n">{fa ? '۲' : '2'}</span><h3>{fa ? 'ابزار مناسب' : 'The right tool'}</h3><p>{fa ? 'ابزارها را با سقف رایگان و هزینه واقعی مقایسه کن.' : 'Compare tools by free limits and real cost.'}</p><a href={base + '/tools/'}>{L.catalog}</a></article>
+      <article class="step"><span class="step-n">{fa ? '۳' : '3'}</span><h3>{fa ? 'امنیت' : 'Safety'}</h3><p>{fa ? 'کلید API ایجنتت را قفل کن؛ رمز دسترسی‌ات است.' : 'Lock your agent API key; it is your access password.'}</p><a href={base + '/agents/#api-safety'}>{fa ? 'قفل‌های مهم' : 'The key locks'}</a></article>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><h2>{L.labTitle}</h2><p>{L.labSub}</p></div>
+    <div class="grid">
+      <article class="card"><h3>{fa ? 'ماشین‌حساب کردیت Flow' : 'Flow credit calculator'}</h3><p>{fa ? 'با ۵۰ کردیت روزانه چند کلیپ می‌سازی؟' : 'How many clips do 50 daily credits make?'}</p><a href={base + '/lab/'}>{L.tryIt}</a></article>
+      <article class="card"><h3>{fa ? 'ابزار‌یاب' : 'Tool finder'}</h3><p>{fa ? 'سه پاسخ بده تا ابزار مناسب پیشنهاد شود.' : 'Answer three questions to get a tool recommendation.'}</p><a href={base + '/lab/'}>{L.tryIt}</a></article>
+      <article class="card"><h3>{fa ? 'پرامپت‌ساز' : 'Prompt builder'}</h3><p>{fa ? 'پرامپت ساخت‌یافته آماده کپی بساز.' : 'Build a structured prompt ready to copy.'}</p><a href={base + '/lab/'}>{L.tryIt}</a></article>
+    </div>
+  </div></section>
+</Base>

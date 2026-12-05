@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+const { lang } = Astro.props as { lang: 'fa' | 'en' };
+const fa = lang === 'fa';
+const base = fa ? '' : '/en';
+---
+<Base title={fa ? 'درباره — AIbaaz' : 'About — AIbaaz'} description={fa ? 'درباره AIbaaz و اصول کاری آن.' : 'About AIbaaz and its working principles.'} lang={lang} path={base + '/about/'}>
+  <nav class="crumbs wrap" aria-label="breadcrumb"><a href={base + '/'}>{fa ? 'خانه' : 'Home'}</a> <span aria-hidden="true">›</span> <span aria-current="page">{fa ? 'درباره' : 'About'}</span></nav>
+  <section class="page-hero"><div class="wrap"><h1>{fa ? 'درباره AIbaaz' : 'About AIbaaz'}</h1><p class="lead">{fa ? 'AIbaaz هوش مصنوعی کاربردی را با نقشه، ابزار و آموزش واقعی آموزش می‌دهد.' : 'AIbaaz teaches practical AI with maps, tools and real training.'}</p></div></section>
+  <section><div class="wrap"><div class="duo">
+    <article class="card"><img src="/assets/arash.jpg" alt={fa ? 'آرش' : 'Arash'} /><div class="pad"><h3>{fa ? 'آرش' : 'Arash'}</h3><p>{fa ? 'میزبان AIbaaz؛ نقشه و تصمیم را ساده می‌کند.' : 'AIbaaz host; makes maps and decisions simple.'}</p></div></article>
+    <article class="card"><img src="/assets/muse.jpg" alt={fa ? 'میوز' : 'Muse'} /><div class="pad"><h3>{fa ? 'میوز' : 'Muse'}</h3><p>{fa ? 'هم‌میزبان AIbaaz؛ ابزارها را امتحان و سقف‌ها را شفاف می‌کند.' : 'AIbaaz co-host; tests tools and makes limits transparent.'}</p></div></article>
+  </div></div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><h2>{fa ? 'اصول ما' : 'Our principles'}</h2></div>
+    <div class="steps">
+      <article class="step"><h3>{fa ? 'منبع رسمی' : 'Official sources'}</h3><p>{fa ? 'هر خبر پیش از انتشار با منبع رسمی بررسی می‌شود.' : 'Every news item is checked against official sources before publishing.'}</p></article>
+      <article class="step"><h3>{fa ? 'تست واقعی' : 'Real tests'}</h3><p>{fa ? 'معرفی محصول بر پایه تست خودمان است، نه فقط خبر.' : 'Product coverage rests on our own tests, not just news.'}</p></article>
+      <article class="step"><h3>{fa ? 'سقف صادقانه' : 'Honest limits'}</h3><p>{fa ? 'تیِر رایگان و محدودیت‌ها همان‌طور که هست گفته می‌شود.' : 'Free tiers and limits are stated exactly as they are.'}</p></article>
+    </div>
+  </div></section>
+</Base>

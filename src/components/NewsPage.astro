@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const { lang } = Astro.props as { lang: 'fa' | 'en' };
+const fa = lang === 'fa';
+const base = fa ? '' : '/en';
+const news = (await getCollection('news')).filter((n) => n.data.lang === lang).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const fmt = (d: Date) => d.toLocaleDateString(fa ? 'fa-IR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={fa ? 'اخبار — AIbaaz' : 'News — AIbaaz'} description={fa ? 'خبرهای هوش مصنوعی با منبع رسمی.' : 'AI news with official sources.'} lang={lang} path={base + '/news/'}>
+  <nav class="crumbs wrap" aria-label="breadcrumb"><a href={base + '/'}>{fa ? 'خانه' : 'Home'}</a> <span aria-hidden="true">›</span> <span aria-current="page">{fa ? 'اخبار' : 'News'}</span></nav>
+  <section class="page-hero"><div class="wrap"><h1>{fa ? 'اخبار' : 'News'}</h1><p class="lead">{fa ? 'خبرهای بررسی‌شده با منبع رسمی و یک خط «برای تو یعنی چه».' : 'Checked news with official sources and a "what it means for you" line.'}</p></div></section>
+  <section><div class="wrap"><div class="grid">{news.map((n) => (
+    <article class="card"><span class="tag">{fmt(n.data.date)}</span>{n.data.fresh && <span class="badge fresh">{fa ? 'تازه' : 'Fresh'}</span>}
+      <h3>{n.data.title}</h3><p><strong>{fa ? 'برای تو یعنی چه: ' : 'What it means for you: '}</strong>{n.data.whatItMeans}</p>
+      <p class="post-links"><a href={n.data.sourceUrl} target="_blank" rel="noopener">{fa ? 'منبع: ' : 'Source: '}{n.data.sourceLabel}</a>{n.data.postUrl && <> · <a href={n.data.postUrl}>{fa ? 'پست مرتبط' : 'Related post'}</a></>}</p>
+    </article>))}
+  </div></div></section>
+</Base>

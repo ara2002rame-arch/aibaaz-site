@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+const { lang } = Astro.props as { lang: 'fa' | 'en' };
+const fa = lang === 'fa';
+const base = fa ? '' : '/en';
+---
+<Base title={fa ? 'تماس — AIbaaz' : 'Contact — AIbaaz'} description={fa ? 'کانال‌های رسمی AIbaaz.' : 'Official AIbaaz channels.'} lang={lang} path={base + '/contact/'}>
+  <nav class="crumbs wrap" aria-label="breadcrumb"><a href={base + '/'}>{fa ? 'خانه' : 'Home'}</a> <span aria-hidden="true">›</span> <span aria-current="page">{fa ? 'تماس' : 'Contact'}</span></nav>
+  <section class="page-hero"><div class="wrap"><h1>{fa ? 'تماس' : 'Contact'}</h1><p class="lead">{fa ? 'از کانال‌های رسمی AIbaaz با ما در تماس باش.' : 'Reach us through the official AIbaaz channels.'}</p></div></section>
+  <section><div class="wrap"><div class="grid">
+    <article class="card"><h3>{fa ? 'تلگرام' : 'Telegram'}</h3><p>{fa ? 'راهنمای کامل هر پست و خبرهای روزانه.' : 'Full guides for every post and daily news.'}</p><a href="https://t.me/AIbaaz">t.me/AIbaaz</a></article>
+    <article class="card"><h3>{fa ? 'اینستاگرام' : 'Instagram'}</h3><p>{fa ? 'ریل‌ها و استوری‌های روزانه.' : 'Daily reels and stories.'}</p><a href="https://www.instagram.com/aibaaz.insta/">aibaaz.insta</a></article>
+    <article class="card"><h3>{fa ? 'یوتیوب' : 'YouTube'}</h3><p>{fa ? 'شورت‌ها و پست‌های کامیونیتی.' : 'Shorts and community posts.'}</p><a href="https://www.youtube.com/channel/UCEoGLn0vaZk4--D8zxF7voQ">@aibaaz_ir</a></article>
+  </div></div></section>
+</Base>

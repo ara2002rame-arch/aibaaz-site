@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import AgentsMap from './AgentsMap';
+const { lang } = Astro.props as { lang: 'fa' | 'en' };
+const fa = lang === 'fa';
+const base = fa ? '' : '/en';
+const fmt = (d: Date) => d.toLocaleDateString(fa ? 'fa-IR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+const episodes = [
+  { date: '2026-11-26', tFa: 'نقشه ایجنت‌ها', tEn: 'The agents map', dFa: 'ایجنت از کجا می‌آید؟ نقشه تصمیم برای شروع کار با ایجنت.', dEn: 'Where does an agent come from? The decision map for starting.', ig: 'https://www.instagram.com/reel/DgNEN0HMXdP/', yt: 'https://youtube.com/shorts/pZb85SjqJp4' },
+  { date: '2026-11-27', tFa: 'ایجنت‌ها: فروش و پشتیبانی', tEn: 'Agents: sales & support', dFa: 'ایجنت فروش و پشتیبانی برای مغازه و کسب‌وکار کوچک.', dEn: 'Sales and support agents for shops and small businesses.', ig: 'https://www.instagram.com/reel/DgPKiYFMNHx/', yt: 'https://youtube.com/shorts/rIFRld6liG0' },
+  { date: '2026-11-29', tFa: 'ایجنت‌ها: عملیات', tEn: 'Agents: operations', dFa: 'کار تکراری روزانه را به سیستم بسپار؛ قسمت عملیات سری ایجنت‌ها.', dEn: 'Hand repetitive daily work to a system; the operations episode.', ig: 'https://www.instagram.com/reel/DgVBcM1sKU7/', yt: 'https://youtube.com/shorts/SRXkZOGhPCI' },
+  { date: '2026-11-24', tFa: 'ایجنت‌های شخصی', tEn: 'Personal agents', dFa: 'ایجنت شخصی یعنی چه و از کجا شروع کنیم؟', dEn: 'What is a personal agent, and where do we start?', ig: 'https://www.instagram.com/reel/DgPqud_OaER/', yt: 'https://youtube.com/shorts/jhdGIoAf41E' },
+];
+const locksFa = ['کلید را در کد عمومی یا پیام گروهی نگذار.', 'برای هر سرویس کلید جدا بساز.', 'سقف هزینه ماهانه بگذار.', 'کلید را دوره‌ای عوض کن.', 'دسترسی را کمینه نگه دار.', 'مصرف را مرتب نگاه کن.'];
+const locksEn = ['Never put the key in public code or group messages.', 'Create a separate key per service.', 'Set a monthly spending cap.', 'Rotate the key regularly.', 'Keep permissions minimal.', 'Check usage regularly.'];
+const faNums = ['۱', '۲', '۳', '۴', '۵', '۶'];
+---
+<Base title={fa ? 'ایجنت‌ها و کسب‌وکار — AIbaaz' : 'Agents & business — AIbaaz'} description={fa ? 'نقشه ایجنت‌ها، مسیر کسب‌وکار و امنیت کلید API.' : 'Agents map, business path and API-key safety.'} lang={lang} path={base + '/agents/'}>
+  <nav class="crumbs wrap" aria-label="breadcrumb"><a href={base + '/'}>{fa ? 'خانه' : 'Home'}</a> <span aria-hidden="true">›</span> <span aria-current="page">{fa ? 'ایجنت‌ها' : 'Agents'}</span></nav>
+  <section class="page-hero"><div class="wrap"><h1>{fa ? 'ایجنت‌ها و کسب‌وکار' : 'Agents & business'}</h1><p class="lead">{fa ? 'ایجنت از کجا می‌آید، برای چه کاری است و چطور امن نگهش داری.' : 'Where an agent comes from, what it is for, and how to keep it safe.'}</p></div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><h2>{fa ? 'نقشه ایجنت‌ها' : 'Agents map'}</h2><p>{fa ? 'روی هر گره نگه دار یا کلیک کن.' : 'Hover or tap any node.'}</p></div>
+    <AgentsMap client:visible lang={lang} />
+  </div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><h2>{fa ? 'مسیر کسب‌وکار' : 'Business path'}</h2></div>
+    <div class="steps">
+      <article class="step"><span class="step-n">{fa ? '۱' : '1'}</span><h3>{fa ? 'تصمیم' : 'Decide'}</h3><p>{fa ? 'کار تکراری و وقت‌گیر را پیدا کن؛ از نقشه شروع کن.' : 'Find the repetitive, time-consuming work; start from the map.'}</p></article>
+      <article class="step"><span class="step-n">{fa ? '۲' : '2'}</span><h3>{fa ? 'ابزار' : 'Tool'}</h3><p>{fa ? 'ابزار مناسب را با سقف رایگان و هزینه واقعی انتخاب کن.' : 'Pick the right tool by free limits and real cost.'}</p><a href={base + '/tools/'}>{fa ? 'کاتالوگ ابزارها' : 'Tools catalog'}</a></article>
+      <article class="step"><span class="step-n">{fa ? '۳' : '3'}</span><h3>{fa ? 'قدم بعدی' : 'Next step'}</h3><p>{fa ? 'راهنمای کامل هر پست در تلگرام است.' : 'The full guide for each post is on Telegram.'}</p><a href="https://t.me/AIbaaz">{fa ? 'کانال تلگرام' : 'Telegram channel'}</a></article>
+    </div>
+  </div></section>
+  <section id="api-safety"><div class="wrap">
+    <div class="sec-head"><h2>{fa ? 'امنیت کلید API' : 'API-key safety'}</h2><p>{fa ? 'کلید API یعنی رمز دسترسی ایجنت به سرویس‌ها. اگر لو برود، دیگران می‌توانند از همان سرویس و هزینه‌اش استفاده کنند.' : 'An API key is your agent access password. If it leaks, others can use the same service at your cost.'}</p></div>
+    <div class="steps">{(fa ? locksFa : locksEn).map((t, i) => <article class="step"><span class="step-n">{fa ? faNums[i] : i + 1}</span><p>{t}</p></article>)}</div>
+    <div class="btns" style="margin-top:22px"><a class="btn primary" href="https://www.instagram.com/reel/Dghl2RyulRe/">{fa ? 'تماشای پست' : 'Watch the post'}</a></div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><h2>{fa ? 'قسمت‌های سری ایجنت‌ها' : 'Agents-series episodes'}</h2></div>
+    <div class="grid">{episodes.map((e) => (
+      <article class="card"><span class="tag">{fmt(new Date(e.date))}</span><h3>{fa ? e.tFa : e.tEn}</h3><p>{fa ? e.dFa : e.dEn}</p>
+        <p class="post-links"><a href={e.ig}>{fa ? 'اینستاگرام' : 'Instagram'}</a> · <a href={e.yt}>{fa ? 'یوتیوب' : 'YouTube'}</a> · <a href="https://t.me/AIbaaz">{fa ? 'تلگرام' : 'Telegram'}</a></p></article>
+    ))}</div>
+  </div></section>
+</Base>

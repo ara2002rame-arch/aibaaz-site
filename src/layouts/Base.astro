@@ -1,0 +1,123 @@
+---
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import SearchIsland from '../components/SearchIsland';
+
+interface Props { title: string; description: string; lang?: 'fa' | 'en'; path?: string; }
+const { title, description, lang = 'fa', path = '/' } = Astro.props;
+const fa = lang === 'fa';
+const is404 = path === '/404/';
+const faPath = is404 ? '/' : fa ? path : path.replace(/^\/en/, '') || '/';
+const enPath = is404 ? '/en/' : fa ? (path === '/' ? '/en/' : '/en' + path) : path;
+const canonical = 'https://aibaaz.ir' + (is404 ? '/404.html' : path);
+const base = fa ? '' : '/en';
+const L = fa
+  ? { home: 'خانه', learnMenu: 'یادگیری ▾', discoverMenu: 'کشف ▾', learn: 'مسیرهای یادگیری', articles: 'مقاله‌ها و راهنماها', agents: 'ایجنت‌ها و کسب‌وکار', tools: 'ابزارها', news: 'اخبار', lab: 'آزمایشگاه', about: 'درباره', contact: 'تماس', menu: 'منو', skip: 'پرش به محتوای اصلی', tagline: 'دریای هوش مصنوعی: آموزش، ابزار، خبر و راهنما در یک‌جا.', telegram: 'کانال تلگرام', bnHome: 'خانه', bnLearn: 'آموزش', bnTools: 'ابزارها', bnNews: 'اخبار', close: 'بستن', search: 'جستجو', navLabel: 'ناوبری اصلی', mobileLabel: 'ناوبری موبایل', menuLabel: 'منوی کامل' }
+  : { home: 'Home', learnMenu: 'Learn ▾', discoverMenu: 'Discover ▾', learn: 'Learning paths', articles: 'Articles & guides', agents: 'Agents & business', tools: 'Tools', news: 'News', lab: 'Lab', about: 'About', contact: 'Contact', menu: 'Menu', skip: 'Skip to main content', tagline: 'The sea of AI: learning, tools, news and guides in one place.', telegram: 'Telegram channel', bnHome: 'Home', bnLearn: 'Learn', bnTools: 'Tools', bnNews: 'News', close: 'Close', search: 'Search', navLabel: 'Main navigation', mobileLabel: 'Mobile navigation', menuLabel: 'Full menu' };
+
+const [newsAll, toolsAll, articlesAll, learnAll] = await Promise.all([
+  getCollection('news'), getCollection('tools'), getCollection('articles'), getCollection('learn'),
+]);
+const searchItems = [
+  ...toolsAll.filter((t) => t.data.lang === lang).map((t) => ({ t: t.data.name, d: t.data.description, u: base + '/tools/', k: t.data.categories.join(' ') + ' ' + t.data.categoryLabel })),
+  ...newsAll.filter((n) => n.data.lang === lang).map((n) => ({ t: n.data.title, d: n.data.whatItMeans, u: base + '/news/', k: 'news خبر' })),
+  ...articlesAll.filter((a) => a.data.lang === lang).map((a) => ({ t: a.data.title, d: a.data.summary, u: base + '/articles/', k: 'guide article راهنما مقاله' })),
+  ...learnAll.filter((l) => l.data.lang === lang).map((l) => ({ t: l.data.title, d: l.data.outcome, u: base + '/learn/', k: 'learn آموزش مسیر' })),
+  { t: L.agents, d: fa ? 'نقشه ایجنت‌ها و امنیت کلید API' : 'Agents map and API-key safety', u: base + '/agents/', k: 'agents business ایجنت کسب‌وکار' },
+  { t: L.lab, d: fa ? 'ماشین‌حساب Flow، ابزار‌یاب و پرامپت‌ساز' : 'Flow calculator, tool finder and prompt builder', u: base + '/lab/', k: 'demo lab دمو آزمایشگاه' },
+  { t: 'API', d: fa ? 'داده‌های سایت به‌صورت JSON رایگان' : 'Site data as free JSON', u: base + '/api/', k: 'api json داده' },
+];
+const bn = [
+  { href: base + '/', label: L.bnHome, icon: '⌂' },
+  { href: base + '/learn/', label: L.bnLearn, icon: '▤' },
+  { href: base + '/tools/', label: L.bnTools, icon: '▦' },
+  { href: base + '/news/', label: L.bnNews, icon: '◉' },
+];
+---
+<!doctype html>
+<html lang={lang} dir={fa ? 'rtl' : 'ltr'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="fa" href={'https://aibaaz.ir' + faPath} />
+  <link rel="alternate" hreflang="en" href={'https://aibaaz.ir' + enPath} />
+  <link rel="alternate" hreflang="x-default" href={'https://aibaaz.ir' + faPath} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content="https://aibaaz.ir/assets/muse.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'AIbaaz', url: 'https://aibaaz.ir/', sameAs: ['https://t.me/AIbaaz', 'https://www.instagram.com/aibaaz.insta/', 'https://www.youtube.com/channel/UCEoGLn0vaZk4--D8zxF7voQ'] })} />
+</head>
+<body>
+  <a class="skip" href="#main">{L.skip}</a>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href={base + '/'} aria-label="AIbaaz"><span class="ring" aria-hidden="true">AI</span><span class="latin">AI<b>baaz</b></span></a>
+      <nav class="main" aria-label={L.navLabel}>
+        <a href={base + '/'} aria-current={path === base + '/' ? 'page' : undefined}>{L.home}</a>
+        <div class="nav-item"><button type="button" class="nav-drop-btn" aria-haspopup="true">{L.learnMenu}</button>
+          <div class="mega"><a href={base + '/learn/'}>{L.learn}</a><a href={base + '/articles/'}>{L.articles}</a><a href={base + '/agents/'}>{L.agents}</a></div>
+        </div>
+        <div class="nav-item"><button type="button" class="nav-drop-btn" aria-haspopup="true">{L.discoverMenu}</button>
+          <div class="mega"><a href={base + '/tools/'}>{L.tools}</a><a href={base + '/news/'}>{L.news}</a><a href={base + '/lab/'}>{L.lab}</a><a href={base + '/api/'}>API</a></div>
+        </div>
+        <a href={base + '/about/'}>{L.about}</a>
+      </nav>
+      <SearchIsland client:load lang={lang} items={searchItems} />
+      <div class="lang-pill" role="group" aria-label="Language">
+        <a href={faPath} class={fa ? 'on' : ''} hreflang="fa">FA</a>
+        <a href={enPath} class={!fa ? 'on' : ''} hreflang="en">EN</a>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-overlay" data-menu-toggle>{L.menu}</button>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer>
+    <div class="wrap"><div class="fcols">
+      <div><strong class="latin">AIbaaz</strong><p>{L.tagline}</p></div>
+      <div><h3>{fa ? 'یادگیری' : 'Learn'}</h3><a href={base + '/learn/'}>{L.learn}</a><a href={base + '/articles/'}>{L.articles}</a><a href={base + '/agents/'}>{L.agents}</a></div>
+      <div><h3>{fa ? 'کشف' : 'Discover'}</h3><a href={base + '/tools/'}>{L.tools}</a><a href={base + '/news/'}>{L.news}</a><a href={base + '/lab/'}>{L.lab}</a><a href={base + '/api/'}>API</a></div>
+      <div><h3>AIbaaz</h3><a href={base + '/about/'}>{L.about}</a><a href={base + '/contact/'}>{L.contact}</a><a href="https://t.me/AIbaaz">{fa ? 'تلگرام' : 'Telegram'}</a><a href="https://www.instagram.com/aibaaz.insta/">{fa ? 'اینستاگرام' : 'Instagram'}</a><a href="https://www.youtube.com/channel/UCEoGLn0vaZk4--D8zxF7voQ">{fa ? 'یوتیوب' : 'YouTube'}</a></div>
+    </div></div>
+  </footer>
+  <nav class="bottom-nav" aria-label={L.mobileLabel}>
+    {bn.map((i) => <a href={i.href} class={'bn-item' + (path === i.href ? ' on' : '')}><span aria-hidden="true">{i.icon}</span>{i.label}</a>)}
+    <button type="button" class="bn-item bn-menu" aria-expanded="false" aria-controls="menu-overlay" data-menu-toggle><span aria-hidden="true">☰</span>{L.menu}</button>
+  </nav>
+  <div class="menu-overlay" id="menu-overlay" hidden>
+    <div class="mo-head"><strong class="latin">AIbaaz</strong><button type="button" class="mo-close" aria-label={L.close} data-menu-close>✕</button></div>
+    <nav class="mo-nav" aria-label={L.menuLabel}>
+      <a href={base + '/'}>{L.home}</a><a href={base + '/learn/'}>{L.bnLearn}</a><a href={base + '/tools/'}>{L.tools}</a><a href={base + '/news/'}>{L.news}</a><a href={base + '/articles/'}>{fa ? 'مقاله‌ها' : 'Articles'}</a><a href={base + '/agents/'}>{fa ? 'ایجنت‌ها' : 'Agents'}</a><a href={base + '/lab/'}>{L.lab}</a><a href={base + '/api/'}>API</a><a href={base + '/about/'}>{L.about}</a><a href={base + '/contact/'}>{L.contact}</a>
+    </nav>
+    <a class="btn primary mo-tg" href="https://t.me/AIbaaz">{L.telegram}</a>
+  </div>
+  <script>
+    const overlay = document.getElementById('menu-overlay');
+    const setOverlay = (open) => {
+      if (!overlay) return;
+      overlay.hidden = !open;
+      document.querySelectorAll('[data-menu-toggle]').forEach((b) => b.setAttribute('aria-expanded', open ? 'true' : 'false'));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    document.querySelectorAll('[data-menu-toggle]').forEach((b) => b.addEventListener('click', () => setOverlay(overlay.hidden)));
+    document.querySelector('[data-menu-close]')?.addEventListener('click', () => setOverlay(false));
+    overlay?.addEventListener('click', (e) => { if (e.target.closest('a')) setOverlay(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOverlay(false); });
+    document.querySelectorAll('[data-open-search]').forEach((b) => b.addEventListener('click', () => window.dispatchEvent(new Event('aibaaz:open-search'))));
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

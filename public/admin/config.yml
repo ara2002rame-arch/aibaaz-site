@@ -1,0 +1,81 @@
+# Decap CMS — AIbaaz
+# Activates after the GitHub repo exists and a GitHub OAuth app is configured
+# (see PUBLISH.md). Until then this panel cannot sign in.
+backend:
+  name: github
+  repo: ara2002rame-arch/aibaaz-site
+  branch: main
+
+media_folder: "public/media"
+public_folder: "/media"
+publish_mode: editorial_workflow
+locale: fa
+
+collections:
+  - name: news
+    label: "اخبار"
+    folder: "src/content/news"
+    create: true
+    slug: "{{lang}}-{{slug}}"
+    fields:
+      - { label: "عنوان", name: "title", widget: "string" }
+      - { label: "زبان", name: "lang", widget: "select", options: ["fa", "en"] }
+      - { label: "تاریخ", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "تازه", name: "fresh", widget: "boolean", default: false }
+      - { label: "برای تو یعنی چه", name: "whatItMeans", widget: "text" }
+      - { label: "برچسب منبع", name: "sourceLabel", widget: "string" }
+      - { label: "لینک منبع", name: "sourceUrl", widget: "string" }
+      - { label: "لینک پست", name: "postUrl", widget: "string", required: false }
+      - { label: "متن", name: "body", widget: "markdown", required: false }
+
+  - name: tools
+    label: "ابزارها"
+    folder: "src/content/tools"
+    create: true
+    slug: "{{lang}}-{{slug}}"
+    fields:
+      - { label: "نام", name: "name", widget: "string" }
+      - { label: "زبان", name: "lang", widget: "select", options: ["fa", "en"] }
+      - { label: "دسته‌ها", name: "categories", widget: "select", multiple: true, options: ["video", "agent", "code", "model", "voice", "business"] }
+      - { label: "برچسب دسته", name: "categoryLabel", widget: "string" }
+      - { label: "برچسب قیمت", name: "priceLabel", widget: "string" }
+      - { label: "توضیح", name: "description", widget: "text" }
+      - { label: "برچسب صداقت", name: "label", widget: "select", options: ["official", "tested", "coverage"] }
+      - { label: "سایت رسمی", name: "officialUrl", widget: "string" }
+      - { label: "لینک پست", name: "postUrl", widget: "string", required: false }
+      - { label: "کلمه ویژوال", name: "visual", widget: "string" }
+      - { label: "ترتیب", name: "order", widget: "number", value_type: "int", default: 99 }
+      - { label: "متن", name: "body", widget: "markdown", required: false }
+
+  - name: articles
+    label: "مقاله‌ها و راهنماها"
+    folder: "src/content/articles"
+    create: true
+    slug: "{{lang}}-{{slug}}"
+    fields:
+      - { label: "عنوان", name: "title", widget: "string" }
+      - { label: "زبان", name: "lang", widget: "select", options: ["fa", "en"] }
+      - { label: "دسته", name: "category", widget: "select", options: ["tool", "agent", "business"] }
+      - { label: "خلاصه", name: "summary", widget: "text" }
+      - { label: "لینک پست", name: "postUrl", widget: "string" }
+      - { label: "لینک تلگرام", name: "telegramUrl", widget: "string", default: "https://t.me/AIbaaz" }
+      - { label: "متن", name: "body", widget: "markdown", required: false }
+
+  - name: learn
+    label: "مسیرهای یادگیری"
+    folder: "src/content/learn"
+    create: true
+    slug: "{{lang}}-{{slug}}"
+    fields:
+      - { label: "عنوان", name: "title", widget: "string" }
+      - { label: "زبان", name: "lang", widget: "select", options: ["fa", "en"] }
+      - { label: "سطح", name: "level", widget: "string" }
+      - { label: "خروجی مسیر", name: "outcome", widget: "text" }
+      - { label: "ترتیب", name: "order", widget: "number", value_type: "int", default: 99 }
+      - label: "قدم‌ها"
+        name: "steps"
+        widget: "list"
+        fields:
+          - { label: "برچسب", name: "label", widget: "string" }
+          - { label: "لینک", name: "url", widget: "string" }
+      - { label: "متن", name: "body", widget: "markdown", required: false }

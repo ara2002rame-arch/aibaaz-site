@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+const { lang } = Astro.props as { lang: 'fa' | 'en' };
+const fa = lang === 'fa';
+const base = fa ? '' : '/en';
+const endpoints = [
+  { path: '/api/index.json', fa: 'کاتالوگ همه خروجی‌ها', en: 'Catalog of all endpoints' },
+  { path: '/api/tools.json', fa: 'ابزارهای پوشش‌داده‌شده با دسته، قیمت و لینک رسمی', en: 'Covered tools with category, price label and official link' },
+  { path: '/api/news.json', fa: 'خبرهای تاریخ‌دار با منبع', en: 'Dated news entries with sources' },
+  { path: '/api/articles.json', fa: 'راهنماها و مقاله‌ها', en: 'Guides and articles' },
+  { path: '/api/learn.json', fa: 'مسیرهای یادگیری با قدم‌های مرتب', en: 'Learning paths with ordered steps' },
+];
+---
+<Base title={fa ? 'API رایگان — AIbaaz' : 'Free API — AIbaaz'} description={fa ? 'داده‌های AIbaaz به‌صورت JSON رایگان و بدون کلید: ابزارها، اخبار، مقاله‌ها و مسیرهای یادگیری.' : 'AIbaaz data as free JSON, no key required: tools, news, articles and learning paths.'} lang={lang} path={base + '/api/'}>
+  <nav class="crumbs wrap" aria-label="breadcrumb"><a href={base + '/'}>{fa ? 'خانه' : 'Home'}</a> <span aria-hidden="true">›</span> <span aria-current="page">API</span></nav>
+  <section class="page-hero"><div class="wrap">
+    <h1>{fa ? 'API رایگان AIbaaz' : 'AIbaaz Free API'}</h1>
+    <p class="lead">{fa ? 'داده‌های سایت را به‌صورت JSON بگیر؛ رایگان و بدون کلید. خروجی‌ها هنگام ساخت سایت تولید می‌شوند و فارسی و انگلیسی را با هم دارند.' : 'Get site data as JSON — free, no key required. Endpoints are generated at build time and include both Persian and English entries.'}</p>
+    <p class="note">{fa ? 'برچسب صادقانه: این API فقط داده‌های خود AIbaaz است، نه دسترسی به مدل‌های هوش مصنوعی. برای دستیار هوشمند، در آزمایشگاه با کلید خودت کار می‌کنی.' : 'Honest label: this API serves AIbaaz content data only, not AI model access. For the smart assistant, use your own key in the Lab.'}</p>
+  </div></section>
+  <section><div class="wrap"><div class="grid">
+    {endpoints.map((e) => (
+      <div class="card">
+        <h3 class="latin">{e.path}</h3>
+        <p>{fa ? e.fa : e.en}</p>
+        <a href={e.path} target="_blank" rel="noopener">{fa ? 'مشاهده خروجی' : 'View output'}</a>
+      </div>
+    ))}
+  </div></div></section>
+  <section><div class="wrap">
+    <h2>{fa ? 'مثال استفاده' : 'Example'}</h2>
+    <div class="out"><pre class="latin">fetch('https://aibaaz.ir/api/tools.json').then(r =&gt; r.json())</pre></div>
+    <p class="note">{fa ? 'هنگام استفاده، به aibaaz.ir لینک برگشتی بده.' : 'Please link back to aibaaz.ir when you use the data.'}</p>
+  </div></section>
+</Base>
