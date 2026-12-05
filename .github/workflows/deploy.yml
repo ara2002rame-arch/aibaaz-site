@@ -1,0 +1,44 @@
+name: Deploy AIbaaz site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Enable GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Restore binary assets
+        run: |
+          base64 -d public/assets/arash.jpg.b64 > public/assets/arash.jpg
+          base64 -d public/assets/muse.jpg.b64 > public/assets/muse.jpg
+          rm public/assets/arash.jpg.b64 public/assets/muse.jpg.b64
+      - name: Build Astro site
+        uses: withastro/action@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
