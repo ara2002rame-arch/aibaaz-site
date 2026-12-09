@@ -58,7 +58,7 @@ collections:
       - { label: "دسته", name: "category", widget: "select", options: ["tool", "agent", "business"] }
       - { label: "خلاصه", name: "summary", widget: "text" }
       - { label: "لینک پست", name: "postUrl", widget: "string" }
-      - { label: "لینک تلگرام", name: "telegramUrl", widget: "string", default: "https://t.me/+ztmoxs64QEc5Y2Rk" }
+      - { label: "لینک تلگرام", name: "telegramUrl", widget: "string", default: "https://t.me/aibaaz_ir" }
       - { label: "متن", name: "body", widget: "markdown", required: false }
 
   - name: learn
